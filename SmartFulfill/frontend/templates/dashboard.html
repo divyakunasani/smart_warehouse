@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-header">
+  <div class="header-row">
+    <div>
+      <p class="eyebrow">Operations overview</p>
+      <h1>Fulfillment command center</h1>
+    </div>
+    <div class="header-actions">
+      <button class="action-btn primary" data-modal="Create Order">Create Order</button>
+      <button class="action-btn secondary" data-modal="Rebalance Stock">Rebalance Stock</button>
+      <button class="action-btn tertiary" data-modal="Export Report">Export Report</button>
+    </div>
+  </div>
+</section>
+
+<section class="quick-filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="urgent">Urgent</button>
+  <button class="filter-btn" data-filter="high">High</button>
+  <button class="filter-btn" data-filter="medium">Medium</button>
+  <button class="filter-btn" data-filter="low-stock">Low Stock</button>
+</section>
+
+<section class="cards">
+  <div class="card stat stat-blue">
+    <span>Total SKUs</span>
+    <strong>{{ stats.total_items }}</strong>
+  </div>
+  <div class="card stat stat-orange">
+    <span>Low Stock</span>
+    <strong>{{ stats.low_stock }}</strong>
+  </div>
+  <div class="card stat stat-green">
+    <span>Orders Ready</span>
+    <strong>{{ stats.orders_ready }}</strong>
+  </div>
+  <div class="card stat stat-red">
+    <span>At Risk</span>
+    <strong>{{ stats.at_risk }}</strong>
+  </div>
+</section>
+
+<section class="futures-grid">
+  <div class="future-card highlight">
+    <p class="eyebrow small">Forecast</p>
+    <h3>Next 7 days</h3>
+    <div class="forecast-number">+18.4%</div>
+    <p>Projected fulfillment volume growth driven by warehouse throughput and improved stock recovery.</p>
+  </div>
+  <div class="future-card">
+    <p class="eyebrow small">Demand pulse</p>
+    <h3>Top category</h3>
+    <div class="mini-stat">Electronics</div>
+    <p>High fill rate across the next two delivery windows.</p>
+  </div>
+  <div class="future-card">
+    <p class="eyebrow small">Risk outlook</p>
+    <h3>Supplier risk</h3>
+    <div class="mini-stat warning">2 watch items</div>
+    <p>Lead times remain elevated for selected office and accessory SKUs.</p>
+  </div>
+</section>
+
+<section class="analytics-grid">
+  <div class="panel analytics-panel">
+    <div class="panel-header">
+      <h2>Fulfillment Trend</h2>
+      <span class="panel-tag success">+12.6%</span>
+    </div>
+    <div class="chart-bars" aria-label="Fulfillment trend chart">
+      <span style="height: 38%"></span>
+      <span style="height: 52%"></span>
+      <span style="height: 46%"></span>
+      <span style="height: 68%"></span>
+      <span style="height: 58%"></span>
+      <span style="height: 82%"></span>
+      <span style="height: 94%"></span>
+    </div>
+  </div>
+
+  <div class="panel analytics-panel">
+    <div class="panel-header">
+      <h2>Category Mix</h2>
+      <span class="panel-tag primary">Live</span>
+    </div>
+    <div class="donut-wrap">
+      <div class="donut-chart">
+        <div class="donut-center">72%</div>
+      </div>
+      <ul class="legend">
+        <li><span class="legend-dot blue"></span>Electronics</li>
+        <li><span class="legend-dot orange"></span>Office</li>
+        <li><span class="legend-dot green"></span>Accessories</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="grid two-col">
+  <div class="panel">
+    <h2>Inventory Snapshot</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Reorder</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in inventory %}
+        <tr data-filter-group="{{ 'low-stock' if item.quantity <= item.reorder_point else 'normal' }}">
+          <td>{{ item.sku }}</td>
+          <td>{{ item.item_name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.reorder_point }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Priority Plan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Priority</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in priority_plan %}
+        <tr data-filter-group="{{ order.priority|lower }}">
+          <td>{{ order.order_id }}</td>
+          <td><span class="badge priority-{{ order.priority|lower }}">{{ order.priority }}</span></td>
+          <td><span class="score-pill">{{ order.priority_score }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Exceptions</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Issue</th>
+        <th>Severity</th>
+        <th>Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for issue in exceptions %}
+      <tr>
+        <td>{{ issue.issue }}</td>
+        <td><span class="badge severity-{{ issue.severity|lower }}">{{ issue.severity }}</span></td>
+        <td>{{ issue.location }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

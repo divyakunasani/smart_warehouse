@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Inventory system</p>
+    <h1>Stock health overview</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Inventory Overview</h2>
+  <div class="summary-bar">
+    <span>Total SKUs: <strong>{{ overview.total_sku }}</strong></span>
+    <span>Total Units: <strong>{{ overview.total_units }}</strong></span>
+    <span>Low Stock: <strong>{{ overview.low_stock_count }}</strong></span>
+    <span>Health: <strong>{{ overview.health }}</strong></span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Inventory List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Item</th>
+        <th>Category</th>
+        <th>On Hand</th>
+        <th>Reorder Point</th>
+        <th>Lead Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in inventory %}
+      <tr>
+        <td>{{ item.sku }}</td>
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.reorder_point }}</td>
+        <td><span class="badge stock-{{ 'low' if item.quantity <= item.reorder_point else 'healthy' }}">{{ item.lead_time_days }} days</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

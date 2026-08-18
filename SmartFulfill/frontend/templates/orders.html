@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Dispatch queue</p>
+    <h1>Order priority queue</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Order Queue</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>SKU</th>
+        <th>Qty</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.order_id }}</td>
+        <td>{{ order.customer }}</td>
+        <td>{{ order.sku }}</td>
+        <td>{{ order.quantity }}</td>
+        <td><span class="badge status-{{ order.status|lower }}">{{ order.status }}</span></td>
+        <td><span class="badge priority-{{ order.priority|lower }}">{{ order.priority }}</span></td>
+        <td><span class="score-pill">{{ order.priority_score }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

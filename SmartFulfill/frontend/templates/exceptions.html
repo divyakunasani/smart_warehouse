@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Operational alerts</p>
+    <h1>Exception monitor</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Exception Monitor</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Issue</th>
+        <th>Severity</th>
+        <th>Location</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for issue in exceptions %}
+      <tr>
+        <td>{{ issue.issue }}</td>
+        <td><span class="badge severity-{{ issue.severity|lower }}">{{ issue.severity }}</span></td>
+        <td>{{ issue.location }}</td>
+        <td>{{ issue.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
